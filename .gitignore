@@ -1,0 +1,8 @@
+# Standard Gitignore for Aether AI Client
+node_modules/
+.DS_Store
+*.log
+dist/
+.env
+.env.local
+.gemini/
