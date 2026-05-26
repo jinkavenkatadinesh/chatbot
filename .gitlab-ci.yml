@@ -1,0 +1,17 @@
+# GitLab Pages CI/CD Deployment configuration
+image: node:latest
+
+pages:
+  stage: deploy
+  script:
+    # GitLab Pages requires static files to be put in a folder named 'public'
+    - mkdir -p public
+    - cp index.html public/
+    - cp style.css public/
+    - cp app.js public/
+  artifacts:
+    paths:
+      - public
+  only:
+    # Only trigger deploy on pushes to the main branch
+    - main
